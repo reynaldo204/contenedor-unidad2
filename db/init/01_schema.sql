@@ -1,0 +1,27 @@
+CREATE DATABASE IF NOT EXISTS tienda_db;
+USE tienda_db;
+
+CREATE TABLE IF NOT EXISTS clientes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL,
+  correo VARCHAR(120) NOT NULL UNIQUE,
+  fecha_registro DATE NOT NULL,
+  activo BOOLEAN NOT NULL DEFAULT TRUE,
+  saldo DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  nivel CHAR(1) NOT NULL,
+  CHECK (nivel IN ('A', 'B', 'C'))
+);
+
+CREATE TABLE IF NOT EXISTS pedidos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cliente_id INT NOT NULL,
+  producto VARCHAR(100) NOT NULL,
+  cantidad INT NOT NULL,
+  fecha_pedido DATETIME NOT NULL,
+  entregado BOOLEAN NOT NULL DEFAULT FALSE,
+  metodo_pago ENUM('EFECTIVO', 'TARJETA', 'TRANSFERENCIA', 'BRE-B') NOT NULL,
+  CONSTRAINT fk_cliente_pedido FOREIGN KEY (cliente_id)
+    REFERENCES clientes(id)
+    ON DELETE CASCADE
+    ON UPDATE CASCADE
+);

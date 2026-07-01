@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: unidad2_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: tienda_db
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d
+
+  web:
+    image: contenedor-unidad2-web:v1
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: unidad2_web
+    restart: unless-stopped
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: appuser
+      DB_PASSWORD: apppass
+      DB_NAME: tienda_db
+    ports:
+      - "3000:3000"
+
+volumes:
+  mysql_data:

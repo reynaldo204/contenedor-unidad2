@@ -1,0 +1,14 @@
+{
+  "name": "contenedor-unidad2-web",
+  "version": "1.0.0",
+  "description": "Aplicacion web en Node.js + MySQL para actividad de Docker",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

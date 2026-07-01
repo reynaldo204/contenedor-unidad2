@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registros</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="page">
+    <main class="container">
+      <header class="hero">
+        <h1>Registros en la base de datos</h1>
+        <p>Consulta completa de clientes y pedidos relacionados.</p>
+        <a class="btn ghost" href="/">Volver al formulario</a>
+      </header>
+
+      <% if (mensaje) { %>
+      <p class="notice"><strong><%= mensaje %></strong></p>
+      <% } %>
+
+      <section class="panel table-panel">
+        <h2>Listado de registros</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido ID</th>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Fecha registro</th>
+              <th>Activo</th>
+              <th>Saldo</th>
+              <th>Nivel</th>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Fecha pedido</th>
+              <th>Entregado</th>
+              <th>Pago</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!registros || registros.length === 0) { %>
+            <tr>
+              <td colspan="12">No hay datos registrados.</td>
+            </tr>
+            <% } else { %>
+            <% registros.forEach((r) => { %>
+            <tr>
+              <td><%= r.pedido_id %></td>
+              <td><%= r.nombre %></td>
+              <td><%= r.correo %></td>
+              <td><%= new Date(r.fecha_registro).toISOString().slice(0,10) %></td>
+              <td><%= r.activo ? "Si" : "No" %></td>
+              <td><%= r.saldo %></td>
+              <td><%= r.nivel %></td>
+              <td><%= r.producto %></td>
+              <td><%= r.cantidad %></td>
+              <td><%= new Date(r.fecha_pedido).toISOString().replace("T", " ").slice(0,19) %></td>
+              <td><%= r.entregado ? "Si" : "No" %></td>
+              <td><%= r.metodo_pago %></td>
+            </tr>
+            <% }); %>
+            <% } %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
